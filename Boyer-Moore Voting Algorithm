@@ -1,0 +1,23 @@
+Boyer-Moore Voting Algorithm Explained
+
+The key observation is:
+
+The majority element appears more than n/2 times, so even if we cancel it out with all other elements, it will still remain.
+
+How the algorithm works
+
+We maintain:
+
+candidate → possible majority element
+count → votes for the candidate
+
+Rules:
+
+If count == 0, select the current element as the new candidate.
+If the current element equals the candidate, increase count.
+Otherwise, decrease count.
+
+Think of it as pairwise cancellation:
+
+One occurrence of the majority element cancels one occurrence of a different element.
+Since the majority element occurs more than half the time, it cannot be completely canceled.
